@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevMatch - Find Your GitHub Collaborators</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>⚡ DevMatch</h1>
+            <p class="subtitle">GNN-powered GitHub collaborator recommendations</p>
+        </header>
+
+        <!-- Stats bar -->
+        <div class="stats-bar" id="stats-bar">
+            <div class="stat">
+                <span class="stat-value" id="stat-nodes">—</span>
+                <span class="stat-label">Developers</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" id="stat-edges">—</span>
+                <span class="stat-label">Connections</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" id="stat-web">—</span>
+                <span class="stat-label">Web Devs</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" id="stat-ml">—</span>
+                <span class="stat-label">ML Devs</span>
+            </div>
+        </div>
+
+        <!-- Search section -->
+        <div class="search-section">
+            <h2>Find Collaborators</h2>
+            <p>Enter a developer ID (0 to {{ num_nodes - 1 }}) to find recommended collaborators.</p>
+            <div class="search-box">
+                <input type="number" id="user-id-input" placeholder="Enter User ID (e.g. 42)" min="0" max="{{ num_nodes - 1 }}">
+                <button id="search-btn" onclick="getRecommendations()">Search</button>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div id="results" class="results hidden">
+            <div class="user-card" id="user-card"></div>
+            <h3>Top Recommended Collaborators</h3>
+            <div class="recommendations" id="recommendations"></div>
+        </div>
+
+        <!-- How it works -->
+        <div class="how-it-works">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">📊</div>
+                    <h4>1. Graph Data</h4>
+                    <p>We use the GitHub social network — 37,700 developers and their follower connections.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">🧠</div>
+                    <h4>2. GNN Model</h4>
+                    <p>A GraphSAGE neural network learns developer embeddings from the graph structure.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">🔗</div>
+                    <h4>3. Link Prediction</h4>
+                    <p>The model predicts which developers would benefit from collaborating together.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
